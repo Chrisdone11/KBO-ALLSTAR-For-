@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KBO 올스타전: 역대 외국인 ALL-TIME 레전드 (나눔 VS 드림)</title>
+<style>
+  :root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --nanum-primary: #ef4444;
+    --nanum-secondary: #fca5a5;
+    --nanum-bg: rgba(239, 68, 68, 0.12);
+    --dream-primary: #3b82f6;
+    --dream-secondary: #93c5fd;
+    --dream-bg: rgba(59, 130, 246, 0.12);
+    --gold: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #3f131b 100%);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  }
+
+  header .badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--gold);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+    background: linear-gradient(to right, #93c5fd, #ffffff, #fca5a5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* VS Banner */
+  .vs-overview {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .team-banner {
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+  }
+
+  .team-banner.dream {
+    background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), var(--card-bg));
+    border-top: 4px solid var(--dream-primary);
+  }
+
+  .team-banner.nanum {
+    background: linear-gradient(145deg, rgba(127, 29, 29, 0.45), var(--card-bg));
+    border-top: 4px solid var(--nanum-primary);
+  }
+
+  .team-banner h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .team-banner.dream h2 { color: var(--dream-secondary); }
+  .team-banner.nanum h2 { color: var(--nanum-secondary); }
+
+  .team-clubs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+
+  .club-tag {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  .vs-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+  }
+
+  /* Lineup Grid */
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    padding-left: 0.8rem;
+    border-left: 4px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .team-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+  }
+
+  .team-card-header {
+    padding: 1rem 1.4rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dream .team-card-header {
+    background: var(--dream-bg);
+    color: var(--dream-secondary);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  .nanum .team-card-header {
+    background: var(--nanum-bg);
+    color: var(--nanum-secondary);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  }
+
+  th {
+    background: rgba(15, 23, 42, 0.5);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .pos-badge {
+    display: inline-block;
+    min-width: 48px;
+    text-align: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  .dream .pos-badge {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+  }
+
+  .nanum .pos-badge {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+  }
+
+  .player-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #ffffff;
+  }
+
+  .player-team {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: 0.3rem;
+  }
+
+  .stat-highlight {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .sub-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  /* Matchup Analysis */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .analysis-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+
+  .analysis-card h3 {
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .analysis-card p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  @media (max-width: 900px) {
+    .vs-overview {
+      grid-template-columns: 1fr;
+    }
+    .vs-circle {
+      margin: 0 auto;
+    }
+    .lineup-grid, .analysis-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">KBO ALL-STAR DREAM MATCH SIMULATION</div>
+    <h1>역대 KBO 외국인 선수 ALL-TIME 레전드 올스타전</h1>
+    <p>1998년 외국인 선수 제도 도입 이후 각 포지션별 역대 최고 임팩트와 통산 누적 가치를 기록한 슈퍼스타들로 구성한 꿈의 라인업</p>
+  </header>
+
+  <!-- Teams Overview -->
+  <section class="vs-overview">
+    <div class="team-banner dream">
+      <h2>드림 올스타 (DREAM)</h2>
+      <p style="font-size: 0.9rem; color: #cbd5e1;">"압도적 장수 에이스 & 전통의 거포 군단"</p>
+      <div class="team-clubs">
+        <span class="club-tag">삼성 라이온즈</span>
+        <span class="club-tag">두산 베어스 (OB)</span>
+        <span class="club-tag">롯데 자이언츠</span>
+        <span class="club-tag">SSG 랜더스 (SK)</span>
+        <span class="club-tag">KT 위즈</span>
+      </div>
+    </div>
+
+    <div class="vs-circle">VS</div>
+
+    <div class="team-banner nanum">
+      <h2>나눔 올스타 (NANUM)</h2>
+      <p style="font-size: 0.9rem; color: #cbd5e1;">"역대급 단기 퍼포먼스 & 호타준족 밸런스"</p>
+      <div class="team-clubs">
+        <span class="club-tag">KIA 타이거즈</span>
+        <span class="club-tag">LG 트윈스</span>
+        <span class="club-tag">한화 이글스</span>
+        <span class="club-tag">NC 다이노스</span>
+        <span class="club-tag">키움 히어로즈 (현대)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Starting Lineups -->
+  <h2 class="section-title">
+    <span>1. 포지션별 베스트 라인업 (타순 및 선발 야수)</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">※ KBO 공식 출장 포지션 기준</span>
+  </h2>
+
+  <div class="lineup-grid">
+    <!-- Dream Lineup -->
+    <div class="team-card dream">
+      <div class="team-card-header">
+        <span>드림 올스타 베스트 9</span>
+        <span style="font-size: 0.82rem;">타순 기준 정렬</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%;">타순</th>
+            <th style="width: 18%;">포지션</th>
+            <th style="width: 34%;">선수명 (소속)</th>
+            <th style="width: 34%;">주요 커리어 & 선정 근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1번</strong></td>
+            <td><span class="pos-badge">2루수</span></td>
+            <td><span class="player-name">야마이코 나바로</span><span class="player-team">삼성</span></td>
+            <td><span class="stat-highlight">역대 2루수 최다 48홈런(2015)</span><span class="sub-note">통산 79홈런 47도루 OPS .979 / 2014 KS MVP</span></td>
+          </tr>
+          <tr>
+            <td><strong>2번</strong></td>
+            <td><span class="pos-badge">우익수</span></td>
+            <td><span class="player-name">멜 로하스 주니어</span><span class="player-team">KT</span></td>
+            <td><span class="stat-highlight">2020 정규시즌 MVP (47홈런)</span><span class="sub-note">외인 타자 최다 홈런·타점 경신 / GG 3회 수상</span></td>
+          </tr>
+          <tr>
+            <td><strong>3번</strong></td>
+            <td><span class="pos-badge">좌익수</span></td>
+            <td><span class="player-name">기예르모 에레디아</span><span class="player-team">SSG</span></td>
+            <td><span class="stat-highlight">2024 타격왕 (.360)</span><span class="sub-note">정교함과 클러치 능력을 겸비한 SSG 간판 타자</span></td>
+          </tr>
+          <tr>
+            <td><strong>4번</strong></td>
+            <td><span class="pos-badge">1루수</span></td>
+            <td><span class="player-name">타이론 우즈</span><span class="player-team">두산</span></td>
+            <td><span class="stat-highlight">1998 초대 외인 MVP (42홈런)</span><span class="sub-note">5시즌 174홈런 510타점 OPS .967 / 흑곰 전설</span></td>
+          </tr>
+          <tr>
+            <td><strong>5번</strong></td>
+            <td><span class="pos-badge">지명타자</span></td>
+            <td><span class="player-name">펠릭스 호세</span><span class="player-team">롯데</span></td>
+            <td><span class="stat-highlight">출루율 .503(2001, 역대 2위)</span><span class="sub-note">통산 OPS .993 / KBO 역사상 가장 위압적인 타자</span></td>
+          </tr>
+          <tr>
+            <td><strong>6번</strong></td>
+            <td><span class="pos-badge">3루수</span></td>
+            <td><span class="player-name">제이미 로맥</span><span class="player-team">SK·SSG</span></td>
+            <td><span class="stat-highlight">5시즌 155홈런 409타점</span><span class="sub-note">3루·1루·외야 멀티 소화 / 2018 한국시리즈 우승 주역</span></td>
+          </tr>
+          <tr>
+            <td><strong>7번</strong></td>
+            <td><span class="pos-badge">중견수</span></td>
+            <td><span class="player-name">빅터 레이예스</span><span class="player-team">롯데</span></td>
+            <td><span class="stat-highlight">단일시즌 최다 202안타(2024)</span><span class="sub-note">외인 최초 3년 연속 외야수 골든글러브 수상</span></td>
+          </tr>
+          <tr>
+            <td><strong>8번</strong></td>
+            <td><span class="pos-badge">유격수</span></td>
+            <td><span class="player-name">틸슨 브리또</span><span class="player-team">SK·삼성</span></td>
+            <td><span class="stat-highlight">6시즌 112홈런 OPS .862</span><span class="sub-note">외인 유격수 최초 GG(2002) / 공수겸장 거포 유격수</span></td>
+          </tr>
+          <tr>
+            <td><strong>9번</strong></td>
+            <td><span class="pos-badge">포수</span></td>
+            <td><span class="player-name">제이크 폭스</span><span class="player-team">한화*</span></td>
+            <td><span class="stat-highlight">드림팀 포수 출장 이력 부재</span><span class="sub-note">*드림 5개 구단 역대 포수 출장 외인 전무로 특별 초청(또는 외인 포수 룰 예외 적용)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Nanum Lineup -->
+    <div class="team-card nanum">
+      <div class="team-card-header">
+        <span>나눔 올스타 베스트 9</span>
+        <span style="font-size: 0.82rem;">타순 기준 정렬</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%;">타순</th>
+            <th style="width: 18%;">포지션</th>
+            <th style="width: 34%;">선수명 (소속)</th>
+            <th style="width: 34%;">주요 커리어 & 선정 근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1번</strong></td>
+            <td><span class="pos-badge">중견수</span></td>
+            <td><span class="player-name">제이 데이비스</span><span class="player-team">한화</span></td>
+            <td><span class="stat-highlight">통산 979안타·108도루(외인 1위)</span><span class="sub-note">7시즌 167홈런 OPS .915 / 1999 30-30 클럽 & 우승</span></td>
+          </tr>
+          <tr>
+            <td><strong>2번</strong></td>
+            <td><span class="pos-badge">우익수</span></td>
+            <td><span class="player-name">로저 버나디나</span><span class="player-team">KIA</span></td>
+            <td><span class="stat-highlight">2017 통합우승 V11 주역</span><span class="sub-note">2시즌 47홈런 64도루 타율 .315 / 호타준족의 정석</span></td>
+          </tr>
+          <tr>
+            <td><strong>3번</strong></td>
+            <td><span class="pos-badge">1루수</span></td>
+            <td><span class="player-name">에릭 테임즈</span><span class="player-team">NC</span></td>
+            <td><span class="stat-highlight">KBO 최초 40-40 & OPS 1.172</span><span class="sub-note">2015 MVP / 3시즌 124홈런 64도루, 역대 최고 임팩트</span></td>
+          </tr>
+          <tr>
+            <td><strong>4번</strong></td>
+            <td><span class="pos-badge">지명타자</span></td>
+            <td><span class="player-name">오스틴 딘</span><span class="player-team">LG</span></td>
+            <td><span class="stat-highlight">1루수 골든글러브 3회 수상</span><span class="sub-note">LG 최초 30홈런-100타점 / 꾸준함과 해결사 본능</span></td>
+          </tr>
+          <tr>
+            <td><strong>5번</strong></td>
+            <td><span class="pos-badge">좌익수</span></td>
+            <td><span class="player-name">클리프 브룸바</span><span class="player-team">현대·히어로즈</span></td>
+            <td><span class="stat-highlight">2004 타격 3관왕 (타·출·장)</span><span class="sub-note">5시즌 116홈런 OPS .940 / 현대 왕조 마지막 거포</span></td>
+          </tr>
+          <tr>
+            <td><strong>6번</strong></td>
+            <td><span class="pos-badge">3루수</span></td>
+            <td><span class="player-name">스캇 쿨바</span><span class="player-team">현대</span></td>
+            <td><span class="stat-highlight">외인 3루수 단일시즌 OPS 1위(.973)</span><span class="sub-note">1998 타율 .317 26홈런 97타점 / 공수 완벽 핫코너</span></td>
+          </tr>
+          <tr>
+            <td><strong>7번</strong></td>
+            <td><span class="pos-badge">2루수</span></td>
+            <td><span class="player-name">앤디 번즈</span><span class="player-team">롯데*</span></td>
+            <td><span class="stat-highlight">나눔 전문 2루수 부족 보완</span><span class="sub-note">나눔 소속 루이스 히메네스(3루/2루 겸업) 또는 에디슨 러셀 배치 가능</span></td>
+          </tr>
+          <tr>
+            <td><strong>8번</strong></td>
+            <td><span class="pos-badge">유격수</span></td>
+            <td><span class="player-name">에디슨 러셀</span><span class="player-team">키움</span></td>
+            <td><span class="stat-highlight">MLB 올스타 출신 유격수</span><span class="sub-note">나눔 유격수 중 최상급 수비 범위와 네임밸류</span></td>
+          </tr>
+          <tr>
+            <td><strong>9번</strong></td>
+            <td><span class="pos-badge">포수</span></td>
+            <td><span class="player-name">비니 로티노</span><span class="player-team">넥센</span></td>
+            <td><span class="stat-highlight">외인 포수 최다 출장 (12경기)</span><span class="sub-note">밴헤켄 전담 포수로 6승 2패 합작 / KBO 첫 외인 도루저지</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pitching Staff -->
+  <h2 class="section-title">
+    <span>2. 투수진 로스터 (선발 4인 + 셋업맨 + 마무리)</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">※ WAR 및 구원 타이틀 기준</span>
+  </h2>
+
+  <div class="lineup-grid">
+    <!-- Dream Pitchers -->
+    <div class="team-card dream">
+      <div class="team-card-header">
+        <span>드림 올스타 마운드</span>
+        <span style="font-size: 0.82rem;">통산 승수 & 이닝이터 지배</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">보직</th>
+            <th style="width: 34%;">선수명 (소속)</th>
+            <th style="width: 44%;">주요 기록 및 타이틀</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pos-badge">1선발</span></td>
+            <td><span class="player-name">더스틴 니퍼트</span><span class="player-team">두산·KT</span></td>
+            <td><span class="stat-highlight">통산 102승 · WAR 1위 (30.43)</span><span class="sub-note">외인 유일 100승-1000탈삼진 / 2016 정규시즌 MVP</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">2선발</span></td>
+            <td><span class="player-name">조쉬 린드블럼</span><span class="player-team">롯데·두산</span></td>
+            <td><span class="stat-highlight">2019 정규시즌 MVP (20승 3패)</span><span class="sub-note">투수 골든글러브 2회(2018, 2019) / 통산 63승 ERA 3.55</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">3선발</span></td>
+            <td><span class="player-name">데이비드 뷰캐넌</span><span class="player-team">삼성</span></td>
+            <td><span class="stat-highlight">삼성 역대 외인 최다 54승</span><span class="sub-note">4년 연속 두 자릿수 승수 & 160이닝 이상 소화</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">4선발</span></td>
+            <td><span class="player-name">메릴 켈리</span><span class="player-team">SK</span></td>
+            <td><span class="stat-highlight">4시즌 48승 & MLB 역수출 신화</span><span class="sub-note">2018 SK 한국시리즈 우승 에이스 / 탈삼진 머신</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">셋업맨</span></td>
+            <td><span class="player-name">호세 카브레라</span><span class="player-team">SK·롯데</span></td>
+            <td><span class="stat-highlight">외인 통산 최다 53세이브</span><span class="sub-note">4시즌 170경기 출장 / 전천후 불펜 소화 능력</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">마무리</span></td>
+            <td><span class="player-name">스캇 프록터</span><span class="player-team">두산</span></td>
+            <td><span class="stat-highlight">2012년 35세이브 ERA 1.79</span><span class="sub-note">단일시즌 외인 구원 투수 최고 수준의 구위와 안정감</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Nanum Pitchers -->
+    <div class="team-card nanum">
+      <div class="team-card-header">
+        <span>나눔 올스타 마운드</span>
+        <span style="font-size: 0.82rem;">MVP & 20승 투수 총집합</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">보직</th>
+            <th style="width: 34%;">선수명 (소속)</th>
+            <th style="width: 44%;">주요 기록 및 타이틀</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pos-badge">1선발</span></td>
+            <td><span class="player-name">다니엘 리오스</span><span class="player-team">KIA·두산*</span></td>
+            <td><span class="stat-highlight">통산 90승 ERA 3.01 (WAR 29.39)</span><span class="sub-note">KIA 시절 4년(2002~05) 54승 활약 기준 나눔 선발 선정</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">2선발</span></td>
+            <td><span class="player-name">에릭 페디</span><span class="player-team">NC</span></td>
+            <td><span class="stat-highlight">2023 트리플크라운 & MVP</span><span class="sub-note">20승 6패 ERA 2.00 209탈삼진 / 37년 만의 대기록</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">3선발</span></td>
+            <td><span class="player-name">코디 폰세</span><span class="player-team">한화</span></td>
+            <td><span class="stat-highlight">2025 투수 4관왕 & 단일 WAR 1위</span><span class="sub-note">단일 시즌 투수 WAR 7.94로 한화 마운드 역사 재작성</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">4선발</span></td>
+            <td><span class="player-name">앤디 밴헤켄</span><span class="player-team">넥센</span></td>
+            <td><span class="stat-highlight">2014년 20승 달성 (히어로즈 전설)</span><span class="sub-note">6시즌 73승 ERA 3.56 / 주무기 포크볼의 지배자</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">셋업맨</span></td>
+            <td><span class="player-name">버디 카라이어</span><span class="player-team">LG</span></td>
+            <td><span class="stat-highlight">외인 단일·통산 최다 11홀드</span><span class="sub-note">2006년 ERA 3.25 / KBO 최초 전문 외국인 셋업맨</span></td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">마무리</span></td>
+            <td><span class="player-name">브래드 토마스</span><span class="player-team">한화</span></td>
+            <td><span class="stat-highlight">2시즌 44세이브 ERA 2.86</span><span class="sub-note">세이브 성공률 84.6% / 150km대 강속구 마무리</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Matchup Insights -->
+  <h2 class="section-title">
+    <span>3. 가상 매치업 관전 포인트</span>
+  </h2>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3>🔥 창과 방패: 우즈·호세·로하스 vs 페디·폰세</h3>
+      <p>드림 올스타는 KBO 역사를 호령한 <strong>우즈-호세-로하스</strong>로 이어지는 공포의 중심타선을 구축했습니다. 이에 맞서는 나눔 올스타는 단일 시즌 리그를 평정한 <strong>에릭 페디(2023)</strong>와 <strong>코디 폰세(2025)</strong> 원투펀치로 삼진 퍼레이드를 예고합니다.</p>
+    </div>
+    <div class="analysis-card">
+      <h3>⚡ 1번 타자 맞대결: 나바로 vs 데이비스</h3>
+      <p>드림의 1번 타자 <strong>야마이코 나바로</strong>(48홈런 2루수)가 초구부터 장타로 기선 제압을 노린다면, 나눔의 <strong>제이 데이비스</strong>(통산 979안타·108도루)는 정확한 컨택과 빠른 발로 상대 내야를 흔드는 정반대 색깔의 리드오프 대결을 펼칩니다.</p>
+    </div>
+    <div class="analysis-card">
+      <h3>🧤 특수 포지션(포수·키스톤) 변수</h3>
+      <p>역대 KBO 외국인 선수는 1루·외야·선발투수에 편중되어 있어 <strong>포수와 유격수</strong>가 최대 승부처입니다. 나눔은 <strong>밴헤켄-로티노</strong> 실제 배터리 호흡을 재현할 수 있고, 드림은 골든글러브 유격수 <strong>틸슨 브리또</strong>를 보유해 내야 안정감에서 우위를 점합니다.</p>
+    </div>
+  </div>
+
+  <footer>
+    ※ 참고: 외국인 선수 제도 특성상 포수 및 일부 중앙 내야수 포지션은 통산 출장 표본이 적어, 팀 밸런스 및 실제 KBO 포지션 출장 이력을 바탕으로 올스타전 로스터를 구성했습니다.
+  </footer>
+</div>
+
+</body>
+</html>
